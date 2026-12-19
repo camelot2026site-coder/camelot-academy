@@ -153,7 +153,79 @@ async function adminLogin(){
   }
 }
 function logout(){sessionStorage.removeItem("camelot_admin");showPage("home");}
-function saveTest(published){if(sessionStorage.getItem("camelot_admin")!=="yes"){showPage("adminLogin");return;}const title=$("newTitle").value.trim(),minutes=Math.max(1,Math.min(180,Number($("newTime").value)||15));const lines=$("newQuestions").value.trim().split("\n").filter(Boolean);if(!title||!lines.length){message("Please add a title and at least one question.");return;}const questions=[];for(const line of lines){const parts=line.split("|").map(x=>x.trim());if(parts.length!==6||!["A","B","C","D"].includes(parts[5].toUpperCase())){message("Question format error. Each line needs: question | A | B | C | correct letter.");return;}questions.push({q:parts[0],opts:parts.slice(1,5),correct:["A","B","C","D"].indexOf(parts[5].toUpperCase())});}const tests=read("camelot_tests");tests.push({id:String(Date.now()),title,minutes,questions,published});write("camelot_tests",tests);$("newTitle").value="";$("newQuestions").value="";message(published?"Test published.":"Draft saved.");renderAdmin();}
+function saveTest(published){
+if(sessionStorage.getItem("camelot_admin")!=="yes"){
+showPage("adminLogin");
+return;
+}
+
+const title=$("newTitle").value.trim();
+const minutes=Math.max(1,Math.min(180,Number($("newTime").value)||15));
+
+const blocks=$("newQuestions").value.trim().split(/\n\s*\n/).filter(Boolean);
+const answerLines=$("newAnswers").value.trim().split("\n").filter(Boolean);
+
+if(!title||!blocks.length||!answerLines.length){
+message("Please enter title, questions and correct answers.");
+return;
+}
+
+const answerKey={};
+
+for(const line of answerLines){
+const match=line.match(/^\s*(\d+)\s*[.)]?\s*([A-D])\s*$/i);
+if(!match){
+message("Answer format: 1. C");
+return;
+}
+answerKey[Number(match[1])]=match[2].toUpperCase();
+}
+
+const questions=[];
+
+for(let i=0;i<blocks.length;i++){
+const lines=blocks[i].split("\n").map(x=>x.trim()).filter(Boolean);
+const q=lines[0].replace(/^\d+[.)]\s*/,"");
+const opts=lines.slice(1).map(x=>x.replace(/^[A-D]\s*/i,""));
+
+if(!q||opts.length!==4||opts.some(x=>!x)){
+  message("Each question needs A, B, C and D options.");
+  return;
+}
+
+const correct=answerKey[i+1];
+
+if(!correct){
+  message("Missing correct answer for question "+(i+1));
+  return;
+}
+
+questions.push({
+  q,
+  opts,
+  correct:"ABCD".indexOf(correct)
+});
+}
+
+const tests=read("camelot_tests");
+
+tests.push({
+id:String(Date.now()),
+title,
+minutes,
+questions,
+published
+});
+
+write("camelot_tests",tests);
+
+$("newTitle").value="";
+$("newQuestions").value="";
+$("newAnswers").value="";
+
+message(published?"Test published.":"Draft saved.");
+renderAdmin();
+}
 function message(text){$("adminMessage").textContent=text;$("adminMessage").classList.remove("hidden");}
 function renderAdmin(){if(!sessionStorage.getItem("camelot_admin"))return;const tests=read("camelot_tests");$("adminTests").innerHTML=tests.length?tests.map(t=>`<div class="card"><b>${escapeHtml(t.title)}</b><p>${t.questions.length} questions · ${t.minutes} min · ${t.published?"Published":"Draft"}</p><button class="secondary" onclick="togglePublish('${t.id}')">${t.published?"Unpublish":"Publish"}</button><button class="secondary" onclick="deleteTest('${t.id}')">Delete</button></div>`).join(""):"<p>No tests yet.</p>";const results=read("camelot_results");$("allResults").innerHTML=results.length?results.slice().reverse().map(r=>`<div class="card">${escapeHtml(r.name)} — ${escapeHtml(r.title)}<br><b>${r.score}/${r.total} (${r.percent}%)</b><br><span class="small">${new Date(r.date).toLocaleString()}</span></div>`).join(""):"<p>No student results yet.</p>";}
 function togglePublish(id){const tests=read("camelot_tests");const t=tests.find(x=>x.id===id);if(t)t.published=!t.published;write("camelot_tests",tests);renderAdmin();}
