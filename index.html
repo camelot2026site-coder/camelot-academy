@@ -104,6 +104,10 @@ footer{text-align:center;padding:25px;color:#d8c5c5}
   <h1>Student Entry</h1>
   <label>Full name</label>
   <input id="studentName" placeholder="Enter your full name">
+  <label>Choose your test</label>
+<select id="selectedTest">
+<option value="default">English Grammar Placement Test</option>
+</select>
   <button class="primary" onclick="beginTest()">Continue</button>
   <p id="entryError" class="notice"></p>
  </div>
@@ -135,13 +139,55 @@ footer{text-align:center;padding:25px;color:#d8c5c5}
 
 <section id="teacher" class="hidden">
  <div class="panel">
-  <h1>Teacher Results</h1>
+  <h1>Teacher Dashboard</h1>
+
+  <h2>Create New Test</h2>
+
+  <label>Test Title</label>
+  <input id="testTitle" placeholder="Enter test title">
+
+  <h2>Upload Test Photo</h2>
+  <input type="file" id="testPhoto" accept="image/*">
+
+  <h2>Or Create Questions Manually</h2>
+  <label>Question</label>
+  <textarea id="newQuestion" placeholder="Enter question"></textarea>
+
+  <label>Option A</label>
+  <input id="optionA">
+
+  <label>Option B</label>
+  <input id="optionB">
+
+  <label>Option C</label>
+  <input id="optionC">
+
+  <label>Option D</label>
+  <input id="optionD">
+
+  <label>Correct Answer</label>
+  <select id="correctAnswer">
+   <option value="0">A</option>
+   <option value="1">B</option>
+   <option value="2">C</option>
+   <option value="3">D</option>
+  </select>
+
+  <button class="primary" onclick="addQuestion()">Add Question</button>
+
+  <div id="questionPreview"></div>
+
+  <button class="primary" onclick="saveCustomTest()">Save Test</button>
+
+  <hr>
+
+  <h2>Student Results</h2>
   <div id="results"></div>
+
   <button class="secondary" onclick="clearResults()">Clear Results</button>
-  <button class="primary" onclick="showHome()">Home</button>
+  <button class="secondary" onclick="showHome()">Home</button>
  </div>
 </section>
-
 </main>
 
 <footer>✦ CAMELOT ACADEMY ✦</footer>
@@ -244,7 +290,7 @@ function beginTest(){
  renderQuestion();
 }
 function renderQuestion(){
- const q=questions[current];
+  const q=questions[currents];
  document.getElementById("progressText").textContent=
  "Question "+(current+1)+" of 50";
  document.getElementById("progressBar").style.width=
@@ -349,6 +395,70 @@ document.addEventListener("keydown",e=>{
 });
 
 showHome();
+
+let customQuestions = [];
+
+function addQuestion(){
+ const q=document.getElementById("newQuestion").value.trim();
+ const a=document.getElementById("optionA").value.trim();
+ const b=document.getElementById("optionB").value.trim();
+ const c=document.getElementById("optionC").value.trim();
+ const d=document.getElementById("optionD").value.trim();
+ const correct=Number(document.getElementById("correctAnswer").value);
+
+ if(!q||!a||!b||!c||!d){
+  alert("Fill in all question fields!");
+  return;
+ }
+
+ customQuestions.push({q:q,o:[a,b,c,d],a:correct});
+
+ document.getElementById("questionPreview").innerHTML=
+ customQuestions.map((x,i)=>
+ "<div class='card'>"+(i+1)+". "+escapeText(x.q)+"</div>"
+ ).join("");
+
+ ["newQuestion","optionA","optionB","optionC","optionD"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ alert("Question added!");
+}
+
+function saveCustomTest(){
+ const title=document.getElementById("testTitle").value.trim();
+
+ if(!title||customQuestions.length===0){
+  alert("Enter title and add questions!");
+  return;
+ }
+
+ const tests=JSON.parse(localStorage.getItem("camelot_custom_tests")||"[]");
+
+ tests.push({
+  title:title,
+  questions:customQuestions,
+  date:new Date().toISOString()
+ });
+
+ localStorage.setItem("camelot_custom_tests",JSON.stringify(tests));
+
+ customQuestions=[];
+ document.getElementById("questionPreview").innerHTML="";
+ document.getElementById("testTitle").value="";
+
+ alert("Test saved!");
+}
+ let tabSwitchCount = 0;
+
+document.addEventListener("visibilitychange", function(){
+  const quiz = document.getElementById("quiz");
+
+  if(document.hidden && !quiz.classList.contains("hidden")){
+    tabSwitchCount++;
+    alert("Warning! Do not leave the test! Violation: " + tabSwitchCount);
+  }
+});
 </script>
 </body>
 </html>
