@@ -5,274 +5,350 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Camelot Academy</title>
 <style>
-:root{--wine:#2D0102;--panel:#3B0809;--gold:#D4AF37;--pale:#E8CB82;--white:#fff;--muted:#E8DCDC}
+:root {
+ --wine:#2D0102;
+ --panel:#3B0809;
+ --gold:#D4AF37;
+ --pale:#E8CB82;
+ --white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--wine);color:var(--white);font-family:"Times New Roman",serif}
-header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #76521b;background:#260001}
-.brand{font-size:25px;color:var(--gold);font-weight:bold;letter-spacing:1px}
-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,a.nav{font:inherit;cursor:pointer}
-nav button,.lang{background:transparent;border:0;color:var(--pale);padding:8px 10px;font-size:17px}
-nav button:hover,.lang:hover{color:white}
-.lang{border:1px solid var(--gold);border-radius:6px}
-main{max-width:1050px;margin:28px auto;padding:0 16px;min-height:65vh}
-.hero,.panel,.card{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:26px;margin:18px 0}
-.hero{text-align:center;padding:55px 20px}
-h1{font-size:clamp(36px,7vw,58px);color:var(--gold);margin:10px 0}
-h2{color:var(--pale);font-size:29px}
-p{color:var(--muted);font-size:18px;line-height:1.6}
-button.primary{background:linear-gradient(135deg,var(--pale),#C49A42);color:var(--wine);border:1px solid #F0D99B;border-radius:7px;padding:12px 20px;font-weight:bold;margin:5px}
-button.secondary{background:transparent;color:var(--pale);border:1px solid var(--gold);border-radius:7px;padding:11px 18px;margin:5px}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:6px;border:1px solid #9b7835;background:#fff;color:#241313;font:16px Arial}
-label{display:block;color:var(--pale);font-size:17px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.small{font-size:14px;color:#cdbdbd}
+body{
+ margin:0;background:var(--wine);color:white;
+ font-family:"Times New Roman",serif;
+}
+header{
+ padding:20px 5%;background:#260001;
+ border-bottom:1px solid var(--gold);
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
+}
+.brand{font-size:25px;color:var(--gold);font-weight:bold}
+main{max-width:850px;margin:30px auto;padding:15px}
+.panel,.hero{
+ background:var(--panel);border:1px solid var(--gold);
+ border-radius:12px;padding:25px;margin-bottom:20px;
+}
+.hero{text-align:center;padding:50px 20px}
+h1{color:var(--gold);font-size:40px}
+h2{color:var(--pale)}
+p{font-size:18px;line-height:1.5}
+button{
+ cursor:pointer;font:inherit;border-radius:7px;
+ padding:12px 20px;margin:6px;
+}
+.primary{
+ background:linear-gradient(135deg,var(--pale),#C49A42);
+ color:var(--wine);border:1px solid var(--gold);
+ font-weight:bold;
+}
+.secondary{
+ background:transparent;color:var(--pale);
+ border:1px solid var(--gold);
+}
+input{
+ width:100%;padding:13px;margin:10px 0 18px;
+ border-radius:6px;border:1px solid var(--gold);
+ font-size:17px;
+}
+label{display:block;color:var(--pale);font-size:18px}
+.option{
+ display:block;background:#4a1112;
+ border:1px solid #8a682e;border-radius:7px;
+ padding:13px;margin:10px 0;cursor:pointer;
+ color:white;
+}
+.option input{width:auto;margin:0 10px 0 0}
+.option:has(input:checked){border:2px solid var(--gold)}
 .hidden{display:none!important}
-.notice{padding:12px;border-left:3px solid var(--gold);background:#290304;color:var(--muted);margin:12px 0}
-.option{display:block;background:#4a1112;padding:12px;border:1px solid #8a682e;border-radius:7px;margin:9px 0;cursor:pointer}
-.option input{width:auto;margin:0 8px 0 0}
-footer{text-align:center;padding:24px;color:#c9b7b7;border-top:1px solid #76521b}
-hr{border:0;border-top:1px solid #76521b;margin:20px 0}
-.result{font-size:22px;color:var(--gold)}
+.notice{color:var(--pale);padding:12px}
+.progress{
+ background:#210001;height:9px;border-radius:10px;
+ margin:15px 0;
+}
+#progressBar{
+ height:9px;background:var(--gold);
+ border-radius:10px;width:0%;
+}
+.result{font-size:27px;color:var(--gold)}
+.small{font-size:14px;color:#d8c5c5}
+.card{
+ border:1px solid #8a682e;padding:15px;
+ border-radius:8px;margin:10px 0;
+}
+footer{text-align:center;padding:25px;color:#d8c5c5}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="brand">✦ CAMELOT ACADEMY</div>
-  <nav>
-    <button onclick="showPage('home')" data-en="Home" data-kaa="Bas bet">Home</button>
-    <button onclick="showPage('about')" data-en="About" data-kaa="Akademiya haqqında">About</button>
-    <button onclick="showPage('tests')" data-en="Tests" data-kaa="Testler">Tests</button>
-    <button onclick="showPage('contact')" data-en="Contact" data-kaa="Baylanıs">Contact</button>
-    <button class="lang" onclick="toggleLang()">Qq / EN</button>
-  </nav>
+ <div class="brand">✦ CAMELOT ACADEMY</div>
+ <button class="secondary" onclick="showHome()">Home</button>
 </header>
+
 <main>
-<section id="home" class="page">
-  <div class="hero">
-    <p data-en="WELCOME TO" data-kaa="XOSH KELIPSIZ">WELCOME TO</p>
-    <h1>Camelot Academy</h1>
-    <h2 data-en="Learn. Practice. Achieve." data-kaa="Úyreniń. Shınıǵıń. Jetisiń.">Learn. Practice. Achieve.</h2>
-    <p data-en="Your journey to success starts here." data-kaa="Jetiskenlikke jolıńız usı jerden baslanadı.">Your journey to success starts here.</p>
-    <button class="primary" onclick="showPage('tests')" data-en="Explore Tests" data-kaa="Testlerdi kóriw">Explore Tests</button>
-    <button class="secondary" onclick="showPage('student')" data-en="Student Login" data-kaa="Oqıwshı kiriwi">Student Login</button>
-    <button class="secondary" onclick="showPage('adminLogin')" data-en="Admin Login" data-kaa="Admin kiriwi">Admin Login</button>
-  </div>
-  <div class="grid">
-    <div class="card"><h2 data-en="Online Tests" data-kaa="Online testler">Online Tests</h2><p data-en="Take published tests at your own pace within the time limit." data-kaa="Járiyalanǵan testlerdi belgilengen waqıtta tapsırıń.">Take published tests at your own pace within the time limit.</p></div>
-    <div class="card"><h2 data-en="Track Results" data-kaa="Nátiyjeler">Track Results</h2><p data-en="Review your score after submitting a test." data-kaa="Testti tapsırǵannan keyin ballıńızdı kóriń.">Review your score after submitting a test.</p></div>
-    <div class="card"><h2 data-en="Teacher Dashboard" data-kaa="Muǵallim paneli">Teacher Dashboard</h2><p data-en="Teachers can create and publish practice tests." data-kaa="Muǵallimler test jaratıp, járiyalay aladı.">Teachers can create and publish practice tests.</p></div>
-  </div>
-</section>
 
-<section id="about" class="page hidden">
-  <div class="panel"><h1 data-en="About Our Academy" data-kaa="Akademiyamız haqqında">About Our Academy</h1>
-  <p data-en="Camelot Academy supports learners as they build knowledge, confidence and practical English skills. Our online test area helps students practise and review their progress."
-  data-kaa="Camelot Academy oqıwshılardıń bilim alıwına, ózine isenimine hám ámeliy ingliz tili kónlikpelerin rawajlandırıwına járdem beredi. Online testler arqalı oqıwshılar shınıǵıp, nátiyjelerin kóre aladı.">Camelot Academy supports learners as they build knowledge, confidence and practical English skills. Our online test area helps students practise and review their progress.</p></div>
-</section>
-
-<section id="tests" class="page hidden">
-  <div class="panel"><h1 data-en="Available Tests" data-kaa="Bar testler">Available Tests</h1><p data-en="Choose a published test below." data-kaa="Tómendegi járiyalanǵan testlerden birin tańlań.">Choose a published test below.</p><div id="testList"></div></div>
-</section>
-
-<section id="student" class="page hidden">
-  <div class="panel"><h1 data-en="Student Entry" data-kaa="Oqıwshı kiriwi">Student Entry</h1>
-  <label data-en="Full name" data-kaa="Atı-jóni">Full name</label><input id="studentName" placeholder="Your first and last name">
-  <button class="primary" onclick="enterStudent()" data-en="Continue" data-kaa="Dawam etiw">Continue</button>
-  <div id="studentMessage" class="notice hidden"></div>
-  <h2 data-en="My Results" data-kaa="Meniń nátiyjelerim">My Results</h2><div id="myResults"></div>
-  </div>
-</section>
-
-<section id="adminLogin" class="page hidden">
-  <div class="panel"><h1 data-en="Admin Login" data-kaa="Admin kiriwi">Admin Login</h1>
-  <label data-en="Username" data-kaa="Paydalanıwshı atı">Username</label><input id="adminUser" autocomplete="username">
-  <label data-en="Password" data-kaa="Qupıya sóz">Password</label><input id="adminPass" type="password" autocomplete="current-password">
-  <button class="primary" onclick="adminLogin()" data-en="Log in" data-kaa="Kiriw">Log in</button>
-  <p class="small" data-en="Demo access: teacher / Camelot2026 (change this before any real use)." data-kaa="Demo kiriw: teacher / Camelot2026 (haqıyqıy paydalanıwdan aldın ózgertiń).">Demo access: teacher / Camelot2026 (change this before any real use).</p>
-  <div id="loginError" class="notice hidden"></div>
-  </div>
-</section>
-
-<section id="admin" class="page hidden">
- <div class="panel">
-  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h1 data-en="Teacher Dashboard" data-kaa="Muǵallim paneli">Teacher Dashboard</h1><button class="secondary" onclick="logout()" data-en="Log out" data-kaa="Shıǵıw">Log out</button></div>
-  <h2 data-en="Create a test" data-kaa="Test jaratıw">Create a test</h2>
-  <label data-en="Test title" data-kaa="Test atı">Test title</label><input id="newTitle" placeholder="e.g. English Grammar A1">
-  <label data-en="Time limit (minutes)" data-kaa="Waqıt (minut)">Time limit (minutes)</label><input id="newTime" type="number" min="1" max="180" value="15">
-  <label data-en="Questions (one per line: question | option A | option B | option C | option D | correct letter) question | option A | option B | option C | correct option letter)" data-kaa="Sorawlar (hár qatarǵa: soraw | A | B | C | durıs juwap háribi)">Questions (one per line: question | option A | option B | option C | correct option letter)</label>
-  <textarea id="newQuestions" rows="7" Question | Option A | Option B | Option C | Option D | Correct letter| childs | children | childes | B&#10;Choose the correct verb: She ___ happy. | are | am | is | C"></textarea>
-  <p class="small" data-en="Enter at least one question. Separate each part with the | character. Correct answer must be A, B, C or D." data-kaa="Keminde bir soraw kiritiń. Bólimlerdi | belgisi menen ajıratıń. Durıs juwap A, B yamasa C bolıwı kerek.">Enter at least one question. Separate each part with the | character. Correct answer must be A, B or C.</p>
-  <button class="primary" onclick="saveTest(false)" data-en="Save as draft" data-kaa="Joylama retinde saqlaw">Save as draft</button>
-  <button class="primary" onclick="saveTest(true)" data-en="Publish test" data-kaa="Testti járiyalaw">Publish test</button>
-  <div id="adminMessage" class="notice hidden"></div>
-  <hr><h2 data-en="Manage tests" data-kaa="Testlerdi basqarıw">Manage tests</h2><div id="adminTests"></div>
-  <hr><h2 data-en="Student results" data-kaa="Oqıwshı nátiyjeleri">Student results</h2><div id="allResults"></div>
+<section id="home">
+ <div class="hero">
+  <p>WELCOME TO</p>
+  <h1>Camelot Academy</h1>
+  <h2>English Grammar Placement Test</h2>
+  <p>Discover your English grammar level.</p>
+  <p>50 questions · A1–C1</p>
+  <button class="primary" onclick="showEntry()">Start Test</button>
  </div>
 </section>
 
-<section id="quiz" class="page hidden"><div class="panel">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 id="quizTitle">Test</h2><div class="result" id="timer">15:00</div></div>
-  <p id="quizProgress"></p><div id="questionArea"></div>
-  <button class="secondary" onclick="prevQuestion()" data-en="Previous" data-kaa="Aldıńǵı">Previous</button>
-  <button class="primary" onclick="nextQuestion()" data-en="Next" data-kaa="Keyingi">Next</button>
-  <button class="primary" onclick="submitQuiz()" data-en="Submit test" data-kaa="Testti tapsırıw">Submit test</button>
- </div></section>
+<section id="entry" class="hidden">
+ <div class="panel">
+  <h1>Student Entry</h1>
+  <label>Full name</label>
+  <input id="studentName" placeholder="Enter your full name">
+  <button class="primary" onclick="beginTest()">Continue</button>
+  <p id="entryError" class="notice"></p>
+ </div>
+</section>
 
-<section id="contact" class="page hidden"><div class="panel"><h1 data-en="Contact" data-kaa="Baylanıs">Contact</h1><p data-en="For course and test information, contact your Camelot Academy teacher." data-kaa="Kurslar hám testler haqqında maǵlıwmat alıw ushın Camelot Academy muǵallimi menen baylanısıń.">For course and test information, contact your Camelot Academy teacher.</p></div></section>
+<section id="quiz" class="hidden">
+ <div class="panel">
+  <h2>Grammar Placement Test</h2>
+  <p id="progressText"></p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <button class="secondary" onclick="previousQuestion()">Previous</button>
+  <button class="primary" onclick="nextQuestion()">Next</button>
+  <p class="small">Choose one answer for each question.</p>
+ </div>
+</section>
 
-<section id="finished" class="page hidden"><div class="panel" style="text-align:center"><h1 data-en="Test completed" data-kaa="Test tamamlandı">Test completed</h1><p id="finalScore" class="result"></p><button class="primary" onclick="showPage('tests')" data-en="Back to tests" data-kaa="Testlerge qaytıw">Back to tests</button></div></section>
+<section id="finished" class="hidden">
+ <div class="panel" style="text-align:center">
+  <h1>Test Completed!</h1>
+  <p>Your result:</p>
+  <div class="result" id="score"></div>
+  <h2 id="level"></h2>
+  <p id="feedback"></p>
+  <button class="primary" onclick="showHome()">Home</button>
+ </div>
+</section>
+
+<section id="teacher" class="hidden">
+ <div class="panel">
+  <h1>Teacher Results</h1>
+  <div id="results"></div>
+  <button class="secondary" onclick="clearResults()">Clear Results</button>
+  <button class="primary" onclick="showHome()">Home</button>
+ </div>
+</section>
+
 </main>
-<footer>© <span id="year"></span> Camelot Academy</footer>
+
+<footer>✦ CAMELOT ACADEMY ✦</footer>
 
 <script>
-const translations = {en:"en",kaa:"kaa"};
-let lang = "en", currentStudent = "", activeTest = null, answers = [], qIndex = 0, secondsLeft = 0, timerId = null;
-const $ = id => document.getElementById(id);
-window.cache = {camelot_tests:[], camelot_results:[]};
-const read = key => window.cache[key] || [];
-const write = (key,val) => {window.cache[key]=val; if(key==="camelot_tests"){ if(window.cloud){window.cloud.saveTests(val).catch(()=>alert("Could not save to the internet. Check your connection."));} else {alert("Still connecting to the database. Please wait a few seconds and try again.");} }};
-function toggleLang(){lang=lang==="en"?"kaa":"en";document.documentElement.lang=lang==="en"?"en":"kaa";document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[lang]});renderTests();renderAdmin();}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");if(id==="tests")renderTests();if(id==="student")renderMyResults();if(id==="admin")renderAdmin();}
-function enterStudent(){const name=$("studentName").value.trim();if(name.length<3){$("studentMessage").textContent=lang==="en"?"Please enter your full name.":"Atıńızdı hám familiyańızdı kiritiń."; $("studentMessage").classList.remove("hidden");return;}currentStudent=name;$("studentMessage").textContent=(lang==="en"?"Welcome, ":"Xosh keldińiz, ")+name;$("studentMessage").classList.remove("hidden");renderMyResults();showPage("tests");}
-function renderTests(){const tests=read("camelot_tests").filter(t=>t.published);$("testList").innerHTML=tests.length?tests.map(t=>`<div class="card"><h2>${escapeHtml(t.title)}</h2><p>${t.questions.length} questions · ${t.minutes} min</p><button class="primary" onclick="startTest('${t.id}')">${lang==="en"?"Start test":"Testti baslaw"}</button></div>`).join(""):`<p>${lang==="en"?"No published tests yet.":"Házir járiyalanǵan test joq."}</p>`;}
-async function adminLogin(){
-  try {
-    await window.cloud.login(
-      $("adminUser").value.trim(),
-      $("adminPass").value
-    );
-    sessionStorage.setItem("camelot_admin","yes");
-    $("loginError").classList.add("hidden");
-    showPage("admin");
-  } catch(error) {
-    $("loginError").textContent =
-      "Login failed. Check your email and password.";
-    $("loginError").classList.remove("hidden");
-  }
+const questions = [
+
+/* A1 */
+{q:"She _ a student.",o:["am","is","are","be"],a:1},
+{q:"I _ from Uzbekistan.",o:["am","is","are","be"],a:0},
+
+  {q:"They _ football every day.",o:["plays","playing","play","played"],a:2},
+{q:"He _ coffee.",o:["don't like","doesn't like","isn't like","not likes"],a:1},
+{q:"There _ two books on the table.",o:["is","are","am","be"],a:1},
+{q:"What _ your name?",o:["am","are","is","be"],a:2},
+{q:"We _ watching TV now.",o:["is","am","are","be"],a:2},
+{q:"She has _ apple.",o:["a","an","the","-"],a:1},
+{q:"I _ to school yesterday.",o:["go","goes","went","going"],a:2},
+{q:"This is _ book.",o:["me","my","I","mine"],a:1},
+
+/* A2 */
+{q:"She _ to work by bus.",o:["go","goes","going","gone"],a:1},
+{q:"They _ dinner when I arrived.",o:["have","had","were having","are having"],a:2},
+{q:"I have lived here _ 2020.",o:["for","since","from","during"],a:1},
+{q:"There isn't _ milk left.",o:["some","many","any","few"],a:2},
+{q:"This exercise is _ than that one.",o:["easy","easier","easiest","more easy"],a:1},
+{q:"You _ wear a seatbelt.",o:["should","would","could to","are"],a:0},
+{q:"If it rains, we _ at home.",o:["stay","stayed","will stay","staying"],a:2},
+{q:"He is interested _ music.",o:["on","at","in","for"],a:2},
+{q:"I _ never visited London.",o:["has","have","had","am"],a:1},
+{q:"The letters _ every morning.",o:["deliver","are delivered","delivered","is delivering"],a:1},
+
+/* B1 */
+{q:"If I _ more time, I would travel.",o:["have","had","will have","having"],a:1},
+{q:"She said that she _ tired.",o:["is","was","has","will"],a:1},
+{q:"The film _ by millions of people.",o:["watched","was watched","is watching","has watch"],a:1},
+{q:"I wish I _ taller.",o:["am","were","will be","be"],a:1},
+{q:"By the time we arrived, the train _.",o:["leaves","has left","had left","left"],a:2},
+{q:"You _ have told me earlier.",o:["should","mustn't","can","may"],a:0},
+{q:"She asked me where I _.",o:["live","lived","am living","will live"],a:1},
+{q:"He has worked here _ five years.",o:["since","during","for","from"],a:2},
+{q:"I enjoy _ books.",o:["read","to read","reading","reads"],a:2},
+{q:"Unless you hurry, you _ the bus.",o:["miss","missed","will miss","would miss"],a:2},
+
+/* B2 */
+{q:"If I had studied harder, I _ the exam.",o:["pass","will pass","would have passed","passed"],a:2},
+{q:"Rarely _ such a beautiful place.",o:["I have seen","have I seen","I saw","I am seeing"],a:1},
+{q:"The project _ by next Friday.",o:["will complete","will have been completed","has completed","completed"],a:1},
+{q:"She denied _ the money.",o:["take","to take","taking","taken"],a:2},
+{q:"I'd rather you _ here tomorrow.",o:["come","came","will come","coming"],a:1},
+{q:"Not only _ late, but he also forgot the documents.",o:["he was","was he","he is","is he"],a:1},
+{q:"The man _ car was stolen called the police.",o:["who","which","whose","whom"],a:2},
+{q:"You needn't _ so early.",o:["to come","coming","come","came"],a:2},
+{q:"Had I known, I _ differently.",o:["act","will act","would have acted","acted"],a:2},
+{q:"She speaks as if she _ everything.",o:["knows","knew","knowing","know"],a:1},
+
+/* C1 */
+{q:"No sooner _ the room than the phone rang.",o:["I entered","had I entered","I had enter","entered I"],a:1},
+{q:"It is essential that he _ present.",o:["is","was","be","will be"],a:2},
+{q:"Were it not for your help, I _ lost.",o:["would be","will be","am","had been"],a:0},
+{q:"Little _ how serious the situation was.",o:["he knew","did he know","he knows","does he knew"],a:1},
+{q:"The proposal, _ carefully, was finally accepted.",o:["considering","having considered","having been considered","consider"],a:2},
+{q:"I would sooner you _ this to anyone.",o:["don't mention","didn't mention","won't mention","not mention"],a:1},
+{q:"So convincing _ his argument that nobody disagreed.",o:["was","were","is","has"],a:0},
+{q:"Much as I _ your opinion, I cannot agree.",o:["respect","am respecting","respected","respects"],a:0},
+{q:"The report is believed _ deliberately altered.",o:["to have been","being","having","to be"],a:0},
+{q:"Had it not been for the traffic, we _ on time.",o:["arrive","would arrive","would have arrived","had arrived"],a:2}
+
+];
+
+let student="";
+let current=0;
+let answers=Array(50).
+
+  fill(null);
+
+function hideAll(){
+ ["home","entry","quiz","finished","teacher"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
 }
-function logout(){sessionStorage.removeItem("camelot_admin");showPage("home");}
-function saveTest(published){
-if(sessionStorage.getItem("camelot_admin")!=="yes"){
-showPage("adminLogin");
-return;
+function showHome(){
+ hideAll();
+ document.getElementById("home").classList.remove("hidden");
 }
-
-const title=$("newTitle").value.trim();
-const minutes=Math.max(1,Math.min(180,Number($("newTime").value)||15));
-
-const blocks=$("newQuestions").value.trim().split(/\n\s*\n/).filter(Boolean);
-const answerLines=$("newAnswers").value.trim().split("\n").filter(Boolean);
-
-if(!title||!blocks.length||!answerLines.length){
-message("Please enter title, questions and correct answers.");
-return;
+function showEntry(){
+ hideAll();
+ document.getElementById("entry").classList.remove("hidden");
 }
-
-const answerKey={};
-
-for(const line of answerLines){
-const match=line.match(/^\s*(\d+)\s*[.)]?\s*([A-D])\s*$/i);
-if(!match){
-message("Answer format: 1. C");
-return;
-}
-answerKey[Number(match[1])]=match[2].toUpperCase();
-}
-
-const questions=[];
-
-for(let i=0;i<blocks.length;i++){
-const lines=blocks[i].split("\n").map(x=>x.trim()).filter(Boolean);
-const q=lines[0].replace(/^\d+[.)]\s*/,"");
-const opts=lines.slice(1).map(x=>x.replace(/^[A-D]\s*/i,""));
-
-if(!q||opts.length!==4||opts.some(x=>!x)){
-  message("Each question needs A, B, C and D options.");
+function beginTest(){
+ student=document.getElementById("studentName").value.trim();
+ if(!student){
+  document.getElementById("entryError").textContent="Please enter your full name.";
   return;
+ }
+ answers=Array(50).fill(null);
+ current=0;
+ hideAll();
+ document.getElementById("quiz").classList.remove("hidden");
+ renderQuestion();
 }
-
-const correct=answerKey[i+1];
-
-if(!correct){
-  message("Missing correct answer for question "+(i+1));
+function renderQuestion(){
+ const q=questions[current];
+ document.getElementById("progressText").textContent=
+ "Question "+(current+1)+" of 50";
+ document.getElementById("progressBar").style.width=
+ ((current+1)/50*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("options").innerHTML="";
+ q.o.forEach((option,i)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.checked=answers[current]===i;
+  radio.addEventListener("change",()=>answers[current]=i);
+  label.appendChild(radio);
+  label.append(" "+String.fromCharCode(65+i)+") "+option);
+  document.getElementById("options").appendChild(label);
+ });
+ const buttons=document.querySelectorAll("#quiz button");
+ buttons[0].disabled=current===0;
+ buttons[1].textContent=current===49?"Submit test":"Next";
+}
+function nextQuestion(){
+ if(answers[current]===null){
+  alert("Please choose an answer.");
   return;
+ }
+ if(current===49){
+  submitTest();
+  return;
+ }
+ current++;
+ renderQuestion();
+}
+function previousQuestion(){
+ if(current>0){
+  current--;
+  renderQuestion();
+ }
+}
+function submitTest(){
+ const unanswered=answers.filter(a=>a===null).length;
+ if(unanswered>0){
+  if(!confirm("You have "+unanswered+" unanswered questions. Submit anyway?"))return;
+ }
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+ let level;
+ if(score<=10)level="A1 - Beginner";
+ else if(score<=20)level="A2 - Elementary";
+ else if(score<=30)level="B1 - Intermediate";
+ else if(score<=40)level="B2 - Upper-Intermediate";
+ else level="C1 - Advanced";
+
+ const result={
+  name:student,
+  score:score,
+  total:50,
+  level:level,
+  date:new Date().toLocaleString()
+ };
+ const saved=JSON.parse(localStorage.getItem("camelot_results")||"[]");
+ saved.push(result);
+ localStorage.setItem("camelot_results",JSON.stringify(saved));
+
+ hideAll();
+ document.getElementById("finished").classList.remove("hidden");
+ document.getElementById("score").textContent=score+" / 50";
+ document.getElementById("level").textContent=level;
+ document.getElementById("feedback").textContent=
+ "Thank you, "+student+"! Your grammar placement test is complete.";
+}
+function clearResults(){
+ if(!confirm("Delete all saved results?"))return;
+ localStorage.removeItem("camelot_results");
+ renderResults();
+}
+function renderResults(){
+ const saved=JSON.parse(localStorage.getItem("camelot_results")||"[]");
+ document.getElementById("results").innerHTML=saved.length?
+ saved.slice().reverse().map(r=>
+  "<div class='card'><b>"+escapeText(r.name)+"</b><br>"+
+  r.score+"/50 — "+escapeText(r.level)+
+  "<br><span class='small'>"+escapeText(r.date)+"</span></div>"
+ ).join(""):"<p>No results yet.</p>";
+}
+function escapeText(s){
+ const d=document.createElement("div");
+ d.textContent=s;
+ return d.innerHTML;
 }
 
-questions.push({
-  q,
-  opts,
-  correct:"ABCD".indexOf(correct)
-});
-}
-
-const tests=read("camelot_tests");
-
-tests.push({
-id:String(Date.now()),
-title,
-minutes,
-questions,
-published
+/* Teacher results: open with Ctrl + Shift + R */
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="r"){
+  hideAll();
+  document.getElementById("teacher").classList.remove("hidden");
+  renderResults();
+ }
 });
 
-write("camelot_tests",tests);
-
-$("newTitle").value="";
-$("newQuestions").value="";
-$("newAnswers").value="";
-
-message(published?"Test published.":"Draft saved.");
-renderAdmin();
-}
-function message(text){$("adminMessage").textContent=text;$("adminMessage").classList.remove("hidden");}
-function renderAdmin(){if(!sessionStorage.getItem("camelot_admin"))return;const tests=read("camelot_tests");$("adminTests").innerHTML=tests.length?tests.map(t=>`<div class="card"><b>${escapeHtml(t.title)}</b><p>${t.questions.length} questions · ${t.minutes} min · ${t.published?"Published":"Draft"}</p><button class="secondary" onclick="togglePublish('${t.id}')">${t.published?"Unpublish":"Publish"}</button><button class="secondary" onclick="deleteTest('${t.id}')">Delete</button></div>`).join(""):"<p>No tests yet.</p>";const results=read("camelot_results");$("allResults").innerHTML=results.length?results.slice().reverse().map(r=>`<div class="card">${escapeHtml(r.name)} — ${escapeHtml(r.title)}<br><b>${r.score}/${r.total} (${r.percent}%)</b><br><span class="small">${new Date(r.date).toLocaleString()}</span></div>`).join(""):"<p>No student results yet.</p>";}
-function togglePublish(id){const tests=read("camelot_tests");const t=tests.find(x=>x.id===id);if(t)t.published=!t.published;write("camelot_tests",tests);renderAdmin();}
-function deleteTest(id){if(!confirm("Delete this test?"))return;write("camelot_tests",read("camelot_tests").filter(t=>t.id!==id));renderAdmin();}
-function startTest(id){if(!currentStudent){showPage("student");return;}activeTest=read("camelot_tests").find(t=>t.id===id);if(!activeTest)return;answers=Array(activeTest.questions.length).fill(null);qIndex=0;secondsLeft=activeTest.minutes*60;$("quizTitle").textContent=activeTest.title;showPage("quiz");renderQuestion();clearInterval(timerId);timerId=setInterval(()=>{secondsLeft--;$("timer").textContent=Math.floor(secondsLeft/60)+":"+String(secondsLeft%60).padStart(2,"0");if(secondsLeft<=0)submitQuiz();},1000);}
-function renderQuestion(){const q=activeTest.questions[qIndex];$("quizProgress").textContent=`${lang==="en"?"Question":"Soraw"} ${qIndex+1} / ${activeTest.questions.length}`;$("questionArea").innerHTML=`<h2>${escapeHtml(q.q)}</h2>`+q.opts.map((o,i)=>`<label class="option"><input type="radio" name="answer" ${answers[qIndex]===i?"checked":""} onchange="answers[qIndex]=${i}"> ${String.fromCharCode(65+i)}. ${escapeHtml(o)}</label>`).join("");}
-function prevQuestion(){if(qIndex>0){qIndex--;renderQuestion();}}
-function nextQuestion(){if(qIndex<activeTest.questions.length-1){qIndex++;renderQuestion();}}
-function submitQuiz(){if(!activeTest)return;clearInterval(timerId);let score=0;activeTest.questions.forEach((q,i)=>{if(answers[i]===q.correct)score++;});const result={name:currentStudent,title:activeTest.title,score,total:activeTest.questions.length,percent:Math.round(score/activeTest.questions.length*100),date:new Date().toISOString()};window.cache.camelot_results.push(result);if(window.cloud){window.cloud.addResult(result).catch(()=>{});}$("finalScore").textContent=`${score} / ${activeTest.questions.length} — ${result.percent}%`;activeTest=null;showPage("finished");}
-function renderMyResults(){if(!currentStudent){$("myResults").innerHTML="<p>Please enter your full name first.</p>";return;}const mine=read("camelot_results").filter(r=>r.name.toLowerCase()===currentStudent.toLowerCase());$("myResults").innerHTML=mine.length?mine.map(r=>`<div class="card">${escapeHtml(r.title)} — <b>${r.score}/${r.total} (${r.percent}%)</b></div>`).join(""):"<p>No results yet.</p>";}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("year").textContent=new Date().getFullYear();showPage("home");
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getFirestore, doc, collection, onSnapshot, setDoc, addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getAuth, signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDi_Cb84trcJ9Tp3MsaQiEZky5MMsprHHg",
-  authDomain: "camelot-academy-5a005.firebaseapp.com",
-  projectId: "camelot-academy-5a005",
-  storageBucket: "camelot-academy-5a005.firebasestorage.app",
-  messagingSenderId: "102151175075",
-  appId: "1:102151175075:web:dd4e07ad98d07bb619f816"
-};
-
-const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-const db = getFirestore(app);
-
-window.cloud = {
-  saveTests: list => setDoc(doc(db, "data", "tests"), {list}),
-  addResult: r => addDoc(collection(db, "results"), r),
-  login: (email, password) =>
-    signInWithEmailAndPassword(auth, email, password)
-};
-
-function refresh(){ renderTests(); renderAdmin(); renderMyResults(); }
-
-onSnapshot(doc(db, "data", "tests"), snap => {
-  window.cache.camelot_tests = snap.exists() ? snap.data().list : [];
-  refresh();
-});
-onSnapshot(collection(db, "results"), snap => {
-  window.cache.camelot_results = snap.docs.map(d => d.data());
-  refresh();
-});
+showHome();
 </script>
 </body>
 </html>
