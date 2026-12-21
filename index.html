@@ -408,7 +408,7 @@ added++;
 });
 renderQuestionPreview();
 $('ocrStatus').textContent=`Recognized ${added} question(s). Correct answer defaults to A. Review and change every correct answer before saving.`;
-}catch(e){
+$('ocrStatus').textContent=Recognized ${added} question(s). Correct answer defaults to A. Review and change every correct answer before saving.;
 $('ocrStatus').textContent='Could not read this photo. Try another clear image.';
 }
 }
